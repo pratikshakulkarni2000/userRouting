@@ -1,0 +1,84 @@
+<!-- <p>
+    {{users | json}}
+</p> -->
+
+<div class="row">
+  <div class="col-md-4 my-3">
+    <mat-card class="example-card">
+      <mat-card-title-group>
+        <mat-card-title>{{ users.userName }}</mat-card-title>
+        <mat-card-subtitle>{{ users.userRole }}</mat-card-subtitle>
+        <img mat-card-lg-image [src]="users.profileImage" />
+      </mat-card-title-group>
+      <mat-card-content>
+        {{ users.profileDescription }}
+      </mat-card-content>
+      <mat-card-actions class="d-flex justify-content-between">
+        <button routerLink="edit" mat-raised-button color="primary">Edit</button>
+        <button (click)="onRemove()" mat-raised-button color="warn">Delete</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div class="col-md-8">
+     <mat-card class="shadow-md">
+            <h3>Basic Information</h3>
+
+            <p>UserId : {{users.userId}}</p>
+            <p>Experience : {{users.experienceYears}} years</p>
+            <p class="m-o">
+                Status : 
+                <span class="badge"
+                [ngClass]="{
+                    'badge-success' : users.isActive,
+                    'badge-danger' : !users.isActive
+                }">
+
+                {{users.isActive ? 'Active' : 'In-Active'}}
+
+                </span>
+            </p>
+        </mat-card>
+        <mat-card class="mt-4">
+
+            <h3 class="font-weight-bold">Skills</h3>
+
+            <mat-chip-list aria-label="Fish selection">
+                
+                <!-- <mat-chip>One fish</mat-chip>
+                <mat-chip>Two fish</mat-chip>
+                <mat-chip color="primary" selected>Primary fish</mat-chip> -->
+                <mat-chip 
+                *ngFor="let skill of users.skills"
+                color="primary" selected>{{skill}}</mat-chip>
+            </mat-chip-list>
+            <!-- <ul class="list-group">
+                <li class="list-group-irem"
+                *ngFor="let skill of userObj.skills">
+                    {{skill}}
+                </li>
+
+            </ul> -->
+        </mat-card>
+
+        <mat-card class="mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <h4 class="font-weight-bold">Current Address</h4>
+                <p class="mb-2">{{users.address.current.country}}</p>
+                <p class="mb-2">{{users.address.current.state}}</p>
+                <p class="mb-2">{{users.address.current.city}}</p>
+                <p class="mb-2">{{users.address.current.zipcode}}</p>
+            </div>
+
+            <div class="col-md-6">
+                <h4 class="font-weight-bold">Permanent Address</h4>
+                <p class="mb-2">{{users.address.permanent.country}}</p>
+                <p class="mb-2">{{users.address.permanent.state}}</p>
+                <p class="mb-2">{{users.address.permanent.city}}</p>
+                <p class="mb-2">{{users.address.permanent.zipcode}}</p>
+            </div>
+        </div>
+      </mat-card>
+    </div>
+</div>

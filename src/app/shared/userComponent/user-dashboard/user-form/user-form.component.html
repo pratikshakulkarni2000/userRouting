@@ -1,0 +1,196 @@
+<div class="row">
+  <div class="col-md-8 offset-md-2 my-3">
+    <mat-card>
+      <mat-card-content>
+        <form [formGroup]="userForm" (ngSubmit)="onUserAdd()">
+          <div class="form-group">
+            <label for="userName">User Name</label>
+            <input
+              formControlName="userName"
+              type="text"
+              class="form-control"
+            />
+            
+          </div>
+
+          <div class="form-group">
+            <label for="userRole">User Role</label>
+            <select formControlName="userRole" type="text" class="form-control">
+              <option ngValue="Candidate">Candidate</option>
+              <option ngValue="Admin">Admin</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="profileDescription">Profile Description</label>
+            <input
+              formControlName="profileDescription"
+              type="text"
+              class="form-control"
+            />
+          </div>
+
+          <div class="formm-group">
+            <label for="profileImage">Image Url</label>
+            <input
+              formControlName="profileImage"
+              type="text"
+              class="form-control"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="experienceYears">Experience Years</label>
+            <select
+              formControlName="experienceYears"
+              type="text"
+              class="form-control"
+            >
+              <option value="1">1 Years</option>
+              <option value="2">2 Years</option>
+              <option value="3">3 Years</option>
+              <option value="4">4 Years</option>
+              <option value="5">5 Years</option>
+              
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="isActive">IS Active</label>
+            <select formControlName="isActive" class="form-control">
+              <option [ngValue]="true">Yes</option>
+              <option [ngValue]="false">No</option>
+            </select>
+          </div>
+
+          <div class="row" formGroupName="address">
+            <div class="col-md-6">
+              <div class="form-group" formGroupName="current">
+                <label for="current">Current Address</label>
+                <div class="form-group">
+                  <label for="country">Country</label>
+                  <select formControlName="country" class="form-control">
+                    <option *ngFor="let country of couArr" [ngValue]="country.name">
+                      {{ country.name }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="state">State</label>
+                  <input
+                    formControlName="state"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input
+                    formControlName="city"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="zipcode">ZipCode</label>
+                  <input
+                    formControlName="zipcode"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+            </div>
+
+           
+
+            <div class="col-md-6">
+              <div class="form-group" formGroupName="permanent">
+                <label for="permanent">Permanent Address</label>
+                <div class="form-group">
+                  <label for="country">Country</label>
+                  <select formControlName="country" class="form-control">
+                    <option *ngFor="let country of couArr" [ngValue]="country.name">
+                      {{ country.name }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="state">State</label>
+                  <input
+                    formControlName="state"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input
+                    formControlName="city"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="zipcode">ZipCode</label>
+                  <input
+                    formControlName="zipcode"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+            </div>
+
+             
+          </div>
+
+          <div class="form-group">
+              <label for="isAddressSame">
+                <input formControlName="isAddressSame" type="checkbox">Is current address is same as permanent
+            </label>
+            </div>
+
+          <div formArrayName="skills">
+            <h4>Skills</h4>
+            <div
+              *ngFor="let skills of skillsArr.controls; let i = index"
+              class="row"
+            >
+              <div class="col-10">
+                <div class="form-group">
+                  <input
+                    [formControlName]="i"
+                    type="text"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <div class="col-2" *ngIf="i > 0">
+                <button
+                  (click)="onSkillsRemove(i)"
+                  mat-raised-button
+                  color="warn"
+                  type="button"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <button mat-raised-button color="primary" class="mb-3" (click)="addSkills()">Add Skills</button>
+          <button *ngIf="!isInEditMode" class="w-100" mat-raised-button color="accent">Add User</button>
+          <button *ngIf="isInEditMode" type="button" (click)="onUpdate()" class="w-100" mat-raised-button color="basic">Update User</button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
